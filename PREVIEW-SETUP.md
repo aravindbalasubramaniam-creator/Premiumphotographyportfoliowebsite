@@ -38,3 +38,15 @@ It holds placeholder photos and copy only, and search engines are told to stay a
 If Cloudflare asks for a payment card to turn on the Zero Trust free plan, stop there: that is a separate decision.
 
 Source for these steps: developers.cloudflare.com, Pages docs "Preview deployments" and "Known issues", read 11 Dec 2026.
+
+## Password lock (in use)
+
+The preview is locked with a password instead of Cloudflare Access, because Access asks for a card.
+The lock is in `functions/_middleware.js`. It reads the password from a Cloudflare secret:
+
+1. Cloudflare dashboard > Workers & Pages > aravindbala > Settings > Variables and Secrets.
+2. Add a variable of type **Secret** named `PREVIEW_PASSWORD` for Production, with a password you choose.
+3. Redeploy (Deployments > latest deployment > Retry deployment) so the new secret takes effect.
+
+With no password set, every page shows a locked notice. Visitors who enter the password stay signed in for 30 days on that browser.
+To make the site public later, delete `functions/_middleware.js`.
