@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={post.data.title} active="journal" description={post.data.summary}>
+  <article class="section">
+    <a class="back m" href="/journal/">All posts</a>
+    <h1 class="display display-l">{post.data.title}</h1>
+    <p class="label muted">{fmt.format(post.data.date)}</p>
+    {post.data.cover && <Image class="cover" src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[800, 1200, 1800]} sizes="(max-width: 899px) 100vw, 80vw" />}
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+<style>
+  .back { display: inline-block; margin-bottom: 48px; font-size: 15px; font-weight: 500; color: inherit; text-decoration: none; }
+  .label { margin: 24px 0 48px; }
+  .cover { width: 100%; height: auto; margin-bottom: 48px; }
+</style>

@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SessionList from '../../components/SessionList.astro';
+import { getSessions } from '../../lib/content';
+
+const sessions = await getSessions();
+const editorial = sessions.filter((s) => s.data.type === 'editorial');
+const family = sessions.filter((s) => s.data.type === 'family');
+---
+<Base title="Sessions" active="sessions" description="Editorial portrait and family sessions by Aravind Bala, Sydney.">
+  <section class="section">
+    <h1 class="eyebrow">Sessions</h1>
+    <div class="groups">
+      <SessionList heading="Editorial portraits" sessions={editorial} start={1} />
+      <SessionList heading="Families" sessions={family} start={editorial.length + 1} />
+    </div>
+  </section>
+
+  <!-- Hover preview, shown only on devices with a mouse or trackpad -->
+  <div class="preview" aria-hidden="true">
+    {sessions.map((s) => (
+      <div class="pv" data-preview={s.id}>
+        <Image src={s.data.images[0].src} alt="" widths={[480, 720]} sizes="20vw" class="pv-a" />
+        {s.data.images[1] && <Image src={s.data.images[1].src} alt="" widths={[360, 540]} sizes="14vw" class="pv-b" />}
+      </div>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .groups { display: flex; flex-direction: column; gap: 64px; max-width: 62%; }
+  .preview { display: none; }
+  @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+    .preview {
+      display: block; position: fixed; z-index: 1; pointer-events: none;
+      top: 132px; bottom: 48px; right: calc(var(--menu-w) + 48px); width: 30%;
+    }
+    .pv { position: absolute; inset: 0; display: flex; gap: 12px; align-items: flex-start; opacity: 0; transition: opacity 0.3s ease; }
+    .pv.on { opacity: 1; }
+    .pv :global(.pv-a) { flex: 3 1 0; min-width: 0; aspect-ratio: 4 / 5; object-fit: cover; max-height: 100%; }
+    .pv :global(.pv-b) { flex: 2 1 0; min-width: 0; aspect-ratio: 4 / 5; object-fit: cover; margin-top: 96px; }
+  }
+  @media (max-width: 899px) {
+    .groups { max-width: none; gap: 48px; }
+  }
+</style>
+
+<script>
+  function wirePreview() {
+    const panes = new Map<string, HTMLElement>();
+    document.querySelectorAll<HTMLElement>('[data-preview]').forEach((el) => panes.set(el.dataset.preview!, el));
+    if (!panes.size) return;
+    const show = (id: string | null) => panes.forEach((el, key) => el.classList.toggle('on', key === id));
+    document.querySelectorAll<HTMLElement>('[data-preview-target]').forEach((link) => {
+      const id = link.dataset.previewTarget!;
+      link.addEventListener('mouseenter', () => show(id));
+      link.addEventListener('mouseleave', () => show(null));
+      link.addEventListener('focus', () => show(id));
+      link.addEventListener('blur', () => show(null));
+    });
+  }
+  document.addEventListener('astro:page-load', wirePreview);
+</script>

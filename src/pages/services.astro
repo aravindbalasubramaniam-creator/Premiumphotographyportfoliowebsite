@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { offers, turnaround, site } from '../site.config';
+---
+<Base title="Services" active="services" description="Editorial portrait and family sessions in Sydney, with prices.">
+  <section class="section">
+    <p class="eyebrow">Services</p>
+    <h1 class="display display-l">Two ways to work together.</h1>
+    <div class="offers">
+      {offers.map((o) => (
+        <article class="offer" id={o.id}>
+          <div class="offer-head">
+            <h2 class="display display-m">{o.name}</h2>
+            <p class="price">{o.price}</p>
+          </div>
+          <p class="lede">{o.summary}</p>
+          <ul class="details">
+            {o.details.map((d) => <li>{d}</li>)}
+            <li>Turnaround: {turnaround}</li>
+          </ul>
+          <a class="arrow-link m" href={`/enquiry/?type=${o.id}`}>
+            Enquire about {o.id === 'editorial' ? 'a portrait' : 'a family session'}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg>
+          </a>
+        </article>
+      ))}
+    </div>
+    <p class="area muted">Sessions are based in {site.area}. Prices are in Australian dollars.</p>
+    <div class="cta">
+      <p class="lede">Tell me what you have in mind and I'll reply by email.</p>
+      <a class="btn m" href="/enquiry/">Send an enquiry</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 72px; }
+  .offer { display: flex; flex-direction: column; gap: 24px; padding-top: 20px; border-top: 1px solid var(--ink); align-items: flex-start; }
+  .offer-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; }
+  .price { margin: 0; font-size: 24px; font-weight: 700; }
+  .details { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+  .details li::before { content: '\2014\00a0'; color: var(--muted); }
+  .area { margin: 48px 0 0; font-size: 15px; }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-top: 96px; padding-top: 20px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  @media (max-width: 899px) {
+    .offers { grid-template-columns: 1fr; gap: 56px; margin-top: 48px; }
+    .cta { margin-top: 64px; }
+    .btn { width: 100%; }
+  }
+</style>

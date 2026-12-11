@@ -1,0 +1,174 @@
+/* Palette: black, white and neutral greys only. Photographs bring the colour. */
+:root {
+  --paper: #f3f3f1;
+  --ink: #111110;
+  --muted: #4a4a48;
+  --line: #c9c9c6;
+  --menu-w: clamp(168px, 17vw, 248px);
+  --bar-h: 64px;
+  --pad-x: 48px;
+  --pad-top: 36px;
+  --font: 'Archivo Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --fade: 0.45s;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--ink); }
+a:hover { color: #555553; }
+
+button { font: inherit; color: inherit; }
+
+/* Shared hover dim used across links and buttons */
+.m { transition: opacity 0.25s ease; cursor: pointer; }
+.m:hover { opacity: 0.55; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  background: var(--ink); color: #fff; padding: 10px 14px; text-decoration: none;
+}
+.skip:focus { top: 12px; color: #fff; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Display type: the condensed heavy cut of Archivo stands in for Big Sans. */
+.display {
+  margin: 0;
+  font-stretch: 62%;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.display-xl { font-size: clamp(72px, 11vw, 168px); line-height: 0.86; }
+.display-l { font-size: clamp(56px, 7vw, 104px); }
+.display-m { font-size: clamp(40px, 4.6vw, 64px); line-height: 0.92; }
+
+.eyebrow { font-size: 15px; font-weight: 500; margin: 0 0 72px; }
+.label {
+  margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.lede { margin: 0; font-size: 20px; line-height: 1.45; max-width: 540px; text-wrap: pretty; }
+.prose { display: flex; flex-direction: column; gap: 20px; max-width: 540px; font-size: 20px; line-height: 1.45; text-wrap: pretty; }
+.prose p { margin: 0; }
+.muted { color: var(--muted); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 28px;
+  background: var(--ink); color: #fff; border: 0;
+  font-size: 17px; font-weight: 600; text-decoration: none;
+}
+.btn:hover { color: #fff; }
+
+.arrow-link {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 0 6px;
+  border-bottom: 2px solid currentColor; text-decoration: none; font-size: 20px; font-weight: 600;
+}
+
+/* ---------- Frame ---------- */
+.content {
+  position: relative;
+  min-height: 100vh;
+  margin-right: var(--menu-w);
+}
+.section { padding: var(--pad-top) var(--pad-x) 120px; }
+
+.menu {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 10;
+  width: var(--menu-w);
+  padding: 36px 28px 32px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-left: 1px solid var(--ink);
+  background: var(--paper);
+  transition: color 0.3s ease;
+}
+.menu-top { display: flex; flex-direction: column; gap: 56px; }
+.wordmark { font-size: 15px; font-weight: 700; text-decoration: none; color: inherit; }
+.menu nav { display: flex; flex-direction: column; gap: 2px; }
+.menu nav a {
+  display: flex; align-items: center; min-height: 44px;
+  font-size: 30px; font-stretch: 62%; font-weight: 800; letter-spacing: -0.005em;
+  color: inherit; text-decoration: none;
+  text-decoration-thickness: 3px; text-underline-offset: 6px;
+}
+.menu nav a[aria-current='page'] { text-decoration-line: underline; }
+.menu-foot { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; }
+.menu-foot a { color: inherit; }
+
+/* Home: the hero fills the screen and the menu sits over it in white. */
+.is-home .menu { background: transparent; border-left-color: transparent; color: #fff; }
+.is-home .menu a:hover { color: #fff; }
+.hero-bg { position: fixed; inset: 0; z-index: 0; background: #6b6b69; animation: fade 0.5s ease; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.hero-bg::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.18); }
+
+/* Phone bar and full-screen menu */
+.bar, .phone-menu { display: none; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 899px) {
+  :root { --pad-x: 20px; --pad-top: 24px; }
+  .content { margin-right: 0; padding-bottom: var(--bar-h); }
+  .section { padding-bottom: 56px; }
+  .eyebrow { margin-bottom: 40px; }
+  .menu { display: none; }
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    height: calc(var(--bar-h) + env(safe-area-inset-bottom));
+    padding: 0 20px env(safe-area-inset-bottom);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--paper); border-top: 1px solid var(--ink);
+  }
+  .is-home .bar { background: transparent; border-top-color: rgba(255, 255, 255, 0.5); color: #fff; }
+  .bar-btn {
+    min-height: 44px; padding: 0 0 0 16px; background: none; border: 0;
+    font-size: 22px; font-stretch: 62%; font-weight: 800;
+  }
+  .phone-menu {
+    display: flex;
+    position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 24px 20px 0; border: 0;
+    flex-direction: column; justify-content: space-between;
+    background: var(--ink); color: #fff;
+  }
+  .phone-menu:not([open]) { display: none; }
+  .phone-menu[open] { animation: fade 0.3s ease; }
+  .phone-menu nav { display: flex; flex-direction: column; gap: 4px; }
+  .phone-menu nav a {
+    display: flex; align-items: center; min-height: 76px;
+    font-size: clamp(56px, 19vw, 80px); font-stretch: 62%; font-weight: 800; line-height: 0.95; letter-spacing: -0.02em;
+    color: #fff; text-decoration: none; text-decoration-thickness: 5px; text-underline-offset: 8px;
+  }
+  .phone-menu nav a[aria-current='page'] { text-decoration-line: underline; }
+  .phone-menu a { color: #fff; }
+  .phone-menu .menu-foot { font-size: 14px; gap: 2px; }
+  .phone-menu .bar-row {
+    height: var(--bar-h); display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid #5a5a58; margin-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,68 @@
+---
+import { site } from '../site.config';
+import { journalVisible } from '../lib/content';
+
+interface Props { active?: string }
+const { active } = Astro.props;
+const showJournal = await journalVisible();
+const items = [
+  { id: 'sessions', label: 'Sessions', href: '/sessions/' },
+  { id: 'about', label: 'About', href: '/about/' },
+  { id: 'services', label: 'Services', href: '/services/' },
+  ...(showJournal ? [{ id: 'journal', label: 'Journal', href: '/journal/' }] : []),
+  { id: 'enquiry', label: 'Enquiry', href: '/enquiry/' },
+];
+---
+<aside class="menu" transition:animate="none">
+  <div class="menu-top">
+    <a class="wordmark m" href="/">{site.wordmark}</a>
+    <nav aria-label="Sections">
+      {items.map((it) => (
+        <a class="m" href={it.href} aria-current={active === it.id ? 'page' : undefined}>{it.label}</a>
+      ))}
+    </nav>
+  </div>
+  <div class="menu-foot">
+    <div>{site.location}</div>
+    <a class="m" href={site.instagram.url} rel="me noopener" target="_blank">Instagram {site.instagram.handle}</a>
+    <a class="m" href="/privacy/">Privacy</a>
+  </div>
+</aside>
+
+<div class="bar" transition:animate="none">
+  <a class="wordmark m" href="/">{site.wordmark}</a>
+  <button class="bar-btn m" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+</div>
+
+<dialog class="phone-menu" aria-label="Menu" data-phone-menu>
+  <div style="font-size: 15px; font-weight: 500">Menu</div>
+  <nav aria-label="Sections">
+    {items.map((it) => (
+      <a class="m" href={it.href} aria-current={active === it.id ? 'page' : undefined}>{it.label}</a>
+    ))}
+  </nav>
+  <div>
+    <div class="menu-foot">
+      <div>{site.location}</div>
+      <a class="m" href={site.instagram.url} rel="me noopener" target="_blank">Instagram {site.instagram.handle}</a>
+      <a class="m" href="/privacy/">Privacy</a>
+    </div>
+    <div class="bar-row">
+      <a class="wordmark m" href="/">{site.wordmark}</a>
+      <button class="bar-btn m" type="button" data-menu-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  function wireMenu() {
+    const dlg = document.querySelector<HTMLDialogElement>('[data-phone-menu]');
+    const open = document.querySelector('[data-menu-open]');
+    const close = document.querySelector('[data-menu-close]');
+    if (!dlg || !open || !close) return;
+    open.addEventListener('click', () => dlg.showModal());
+    close.addEventListener('click', () => dlg.close());
+    dlg.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => dlg.close()));
+  }
+  document.addEventListener('astro:page-load', wireMenu);
+</script>

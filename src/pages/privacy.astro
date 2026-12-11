@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+const analytics = import.meta.env.PUBLIC_GA_ID;
+---
+<Base title="Privacy">
+  <section class="section">
+    <p class="eyebrow">Privacy</p>
+    <h1 class="display display-l">What this site collects.</h1>
+    <div class="prose body">
+      <p>The enquiry form collects what you type into it: your name, email, type of shoot, and any date, location and message you add.</p>
+      <p>Your enquiry is passed to Aravind by email through a form service (Web3Forms) and is used only to reply to you.</p>
+      {analytics
+        ? <p>The site uses Google Analytics to count visits, where visitors come from, and how many enquiries are sent. It does not use advertising cookies.</p>
+        : <p>The site does not use analytics or advertising cookies at the moment.</p>}
+      <p>To ask about your details or have them removed, use the <a href="/enquiry/">enquiry form</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .body { margin-top: 56px; }
+  .body a { color: inherit; }
+</style>

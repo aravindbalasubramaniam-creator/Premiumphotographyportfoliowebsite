@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import hero from '../assets/hero.jpg';
+import { site } from '../site.config';
+---
+<Base home>
+  <div class="hero-bg" slot="backdrop" transition:animate="fade">
+    <!-- PLACEHOLDER: hero image to be chosen from the real sessions -->
+    <Image src={hero} alt="" widths={[800, 1400, 2000, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+  </div>
+  <section class="home">
+    <p class="home-tag">{site.tagline}</p>
+    <div class="home-foot">
+      <h1 class="display home-name">Aravind<br />Bala</h1>
+      <a class="arrow-link m" href="/sessions/">
+        View sessions
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .home {
+    position: relative; z-index: 1;
+    height: 100vh; height: 100dvh; min-height: 560px;
+    padding: var(--pad-top) var(--pad-x) 40px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    color: #fff;
+  }
+  .home-tag { margin: 0; font-size: 15px; font-weight: 500; }
+  .home-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .home-name { font-size: clamp(88px, 14.5vw, 220px); line-height: 0.84; }
+  .arrow-link, .arrow-link:hover { color: #fff; }
+  @media (max-width: 899px) {
+    .home { height: calc(100dvh - var(--bar-h)); padding-bottom: 28px; }
+    .home-foot { flex-direction: column; align-items: flex-start; gap: 28px; }
+    .home-name { font-size: clamp(88px, 30vw, 140px); }
+  }
+</style>
