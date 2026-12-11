@@ -9,7 +9,7 @@ Goal: the draft site at a `*.pages.dev` address that only Aravind can open. Free
 
 ## Repository
 
-- Private GitHub repository `Premiumphotographyportfoliowebsite` (made private), branch `astro-site`. The old October code stays on `main`.
+- GitHub repository `Premiumphotographyportfoliowebsite` (public, by choice), branch `astro-site`. The old May code stays on `main`.
 - Every push to `astro-site` rebuilds the preview. `vercel.json` stops the old Vercel project building it.
 
 ## Cloudflare Pages settings
