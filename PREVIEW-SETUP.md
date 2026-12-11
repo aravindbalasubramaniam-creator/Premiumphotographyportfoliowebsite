@@ -9,15 +9,15 @@ Goal: the draft site at a `*.pages.dev` address that only Aravind can open. Free
 
 ## Repository
 
-- Private GitHub repository `photography-site` in Aravind's account.
-- Branch `main` is the site. Every push rebuilds the preview.
+- Private GitHub repository `Premiumphotographyportfoliowebsite` (made private), branch `astro-site`. The old October code stays on `main`.
+- Every push to `astro-site` rebuilds the preview. `vercel.json` stops the old Vercel project building it.
 
 ## Cloudflare Pages settings
 
 1. Workers & Pages > Create > Pages > Connect to Git. Install Cloudflare's GitHub app on the
-   `photography-site` repository only, then pick it.
+   `Premiumphotographyportfoliowebsite` repository only, then pick it.
 2. Project name: `aravindbala` (gives `aravindbala.pages.dev` if free).
-3. Production branch: `main`. Framework preset: Astro. Build command: `npm run build`.
+3. Production branch: `astro-site`. Framework preset: Astro. Build command: `npm run build`.
    Output directory: `dist`. Environment variable `NODE_VERSION` = `22`.
 4. Leave `PUBLIC_ALLOW_INDEXING` unset, so every page stays `noindex` and `robots.txt` stays closed.
 5. Save and deploy. The first build takes a couple of minutes.
