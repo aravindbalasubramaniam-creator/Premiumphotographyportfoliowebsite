@@ -56,12 +56,12 @@ See `.env.example`. All three are optional.
 
 Marked `PLACEHOLDER` in the code. Each needs a decision before launch.
 
-- Wordmark: "Aravind Bala" (`src/site.config.ts`)
-- Typeface: Archivo (a free stand-in for Big Sans, set in `src/styles/global.css`)
-- Phone menu: bottom bar with a full-screen menu (`src/components/Menu.astro`)
-- Touch previews: swipe strip under each session name (`src/components/SessionList.astro`)
-- Required form fields: name, email, type, message; date and location optional
-- Family session inclusions: 1 hour, about 10 images (`src/site.config.ts`)
-- Turnaround time: `[TURNAROUND]` (`src/site.config.ts`)
-- Hero and About images, and all four sessions (`src/assets/`, `src/content/sessions/`)
-- Domain: `aravindbala.com.au` is set as the site address in `astro.config.mjs` but is not registered
+- Touch previews: swipe strip under each session name (`src/components/SessionList.astro`). Coming back to this later.
+- Family session image count: about 10 (`src/site.config.ts`). No session length is shown, by choice.
+- Photos: Hero and About images, and all four sessions (`src/assets/`, `src/content/sessions/`)
+- Domain: `aravindbala.com.au` is set as the site address in `astro.config.mjs`. Aravind registers it once his ABN is active.
+- Enquiry form delivery: needs `PUBLIC_WEB3FORMS_KEY` (or another way to receive enquiries)
+
+Settled on 15 Dec 2026: wordmark ARAVIND BALA, Archivo typeface, the bottom bar phone menu,
+required form fields (name, email, session type, message; date and location optional),
+and turnaround left blank (the line is hidden while it is empty).

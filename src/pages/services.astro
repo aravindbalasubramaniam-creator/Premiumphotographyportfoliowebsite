@@ -16,7 +16,7 @@ import { offers, turnaround, site } from '../site.config';
           <p class="lede">{o.summary}</p>
           <ul class="details">
             {o.details.map((d) => <li>{d}</li>)}
-            <li>Turnaround: {turnaround}</li>
+            {turnaround && <li>Turnaround: {turnaround}</li>}
           </ul>
           <a class="arrow-link m" href={`/enquiry/?type=${o.id}`}>
             Enquire about {o.id === 'editorial' ? 'a portrait' : 'a family session'}

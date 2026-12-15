@@ -50,7 +50,7 @@ button { font: inherit; color: inherit; }
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* Display type: the condensed heavy cut of Archivo stands in for Big Sans. */
+/* Display type: the condensed heavy cut of Archivo, confirmed 15 Dec 2026. */
 .display {
   margin: 0;
   font-stretch: 62%;

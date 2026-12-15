@@ -1,9 +1,8 @@
 // Site-wide settings. Values marked PLACEHOLDER need Aravind's sign-off.
 export const site = {
   name: 'Aravind Bala',
-  // PLACEHOLDER: wordmark shown top of the menu. Brief used AravindBala.photo;
-  // the recommended domain is aravindbala.com.au.
-  wordmark: 'Aravind Bala',
+  // Wordmark shown top of the menu, confirmed by Aravind 15 Dec 2026.
+  wordmark: 'ARAVIND BALA',
   tagline: 'Editorial portraits, Sydney',
   location: 'Sydney, Australia',
   area: 'North West and Inner West Sydney',
@@ -28,10 +27,11 @@ export const offers = [
     price: '$350',
     summary:
       'An unhurried session at home or somewhere that matters to you, made with the same eye for character and colour as the portrait work.',
-    // PLACEHOLDER: family inclusions were a recommendation in the phase 1 kit, not yet confirmed.
-    details: ['1 hour', 'About 10 edited images', 'Delivered in an online gallery'],
+    // No session length shown: Aravind said time varies (15 Dec 2026).
+    // PLACEHOLDER: the image count is still a recommendation, not yet confirmed.
+    details: ['About 10 edited images', 'Delivered in an online gallery'],
   },
 ];
 
-// PLACEHOLDER: turnaround time is not decided.
-export const turnaround = '[TURNAROUND]';
+// Turnaround time: left blank on purpose for now. The Services page hides the line while it is empty.
+export const turnaround = '';
