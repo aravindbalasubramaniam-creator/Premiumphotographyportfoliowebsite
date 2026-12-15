@@ -124,7 +124,8 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
         if (!res.ok || !json.success) throw new Error('send failed');
         form.hidden = true;
         done.hidden = false;
-        done.focus();
+        done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        done.focus({ preventScroll: true });
         (window as any).gtag?.('event', 'generate_lead', { form_type: String(data.type ?? '') });
       } catch {
         alert.textContent = 'Your enquiry did not send. Your details are still here. Please try again.';
@@ -160,7 +161,9 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   .err:empty { display: none; }
   .notice, .alert { margin: 0 0 28px; padding: 14px 16px; font-size: 15px; border: 1px solid var(--ink); }
   .alert { border-color: #a1261b; color: #a1261b; }
-  .done { display: flex; flex-direction: column; gap: 24px; outline: none; }
+  .done { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; outline: none; scroll-margin-top: 120px; }
+  .done .display-m { margin: 0; }
+  .done .lede { margin: 0; }
   button[disabled] { opacity: 0.6; cursor: progress; }
   @media (max-width: 899px) {
     .grid { grid-template-columns: 1fr; gap: 40px; }
