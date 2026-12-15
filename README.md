@@ -59,7 +59,7 @@ Marked `PLACEHOLDER` in the code. Each needs a decision before launch.
 - Touch previews: swipe strip under each session name (`src/components/SessionList.astro`). Coming back to this later.
 - Family session image count: about 10 (`src/site.config.ts`). No session length is shown, by choice.
 - Photos: Hero and About images, and all four sessions (`src/assets/`, `src/content/sessions/`)
-- Domain: `aravindbala.com.au` is set as the site address in `astro.config.mjs`. Aravind registers it once his ABN is active.
+- Domain: `aravindbala.com.au` registered by Aravind on GoDaddy (15 Dec 2026). DNS runs on Cloudflare (free plan); the apex and `www` are custom domains on the Pages project and still show the password lock.
 - Enquiry form delivery: needs `PUBLIC_WEB3FORMS_KEY` (or another way to receive enquiries)
 
 Settled on 15 Dec 2026: wordmark ARAVIND BALA, Archivo typeface, the bottom bar phone menu,
